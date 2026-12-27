@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStudentProfile(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId) &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80 &&
+             data.gradeId is string && data.gradeId.size() >= 1 && data.gradeId.size() <= 30 &&
+             data.stars is int && data.stars >= 0 && data.stars <= 1000000 &&
+             data.xp is int && data.xp >= 0 && data.xp <= 10000000 &&
+             data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650 &&
+             data.completedLessonsCount is int && data.completedLessonsCount >= 0 && data.completedLessonsCount <= 10000 &&
+             data.unlockedBadges is list && data.unlockedBadges.size() <= 50 &&
+             (data.unlockedBadges.size() == 0 || (data.unlockedBadges[0] is string && data.unlockedBadges[0].size() <= 60)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAssessmentAttempt(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid && isValidId(data.userId) &&
+             data.gradeId is string && data.gradeId.size() >= 1 && data.gradeId.size() <= 30 &&
+             data.subjectId is string && data.subjectId.size() >= 1 && data.subjectId.size() <= 50 &&
+             data.lessonId is string && data.lessonId.size() >= 1 && data.lessonId.size() <= 80 &&
+             data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 150 &&
+             data.activityType is string && data.activityType in ['smart_quiz', 'exercise', 'game'] &&
+             data.score is int && data.score >= 0 && data.score <= 100 &&
+             data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 100 &&
+             data.maxDifficultyReached is string && data.maxDifficultyReached in ['easy', 'medium', 'hard'] &&
+             data.earnedStars is int && data.earnedStars >= 0 && data.earnedStars <= 100 &&
+             data.improvementSummary is string && data.improvementSummary.size() <= 1000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'studentName', 'gradeId', 'stars', 'xp', 'streakDays', 'completedLessonsCount', 'unlockedBadges', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'studentName', 'gradeId', 'stars', 'xp', 'streakDays', 'completedLessonsCount', 'unlockedBadges', 'createdAt', 'updatedAt']) &&
+                       isValidStudentProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidStudentProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'gradeId', 'stars', 'xp', 'streakDays', 'completedLessonsCount', 'unlockedBadges', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /assessments/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(attemptId) && resource.data.userId == request.auth.uid;
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(attemptId) &&
+                         incoming().keys().hasAll(['userId', 'gradeId', 'subjectId', 'lessonId', 'lessonTitle', 'activityType', 'score', 'totalQuestions', 'maxDifficultyReached', 'earnedStars', 'improvementSummary', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'gradeId', 'subjectId', 'lessonId', 'lessonTitle', 'activityType', 'score', 'totalQuestions', 'maxDifficultyReached', 'earnedStars', 'improvementSummary', 'createdAt']) &&
+                         isValidAssessmentAttempt(incoming(), userId);
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">منهجي الذكي</string>
+    <string name="auth_welcome_title">مرحباً بك في منهجي الذكي</string>
+    <string name="auth_welcome_subtitle">رفيقك التفاعلي لتعلم كتب المنهج السعودي بالمنزل مع اختبارات ذكية، تمارين تفاعلية، فيديوهات مشروحة، وألعاب ممتعة!</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="tab_curriculum">كتبي ودروسي</string>
+    <string name="tab_exercises">التمارين التفاعلية</string>
+    <string name="tab_smart_quiz">الاختبار الذكي</string>
+    <string name="tab_videos">فيديوهات عين</string>
+    <string name="tab_rewards">مكافآتي وألعابي</string>
+    <string name="select_grade_label">اختر الصف الدراسي</string>
+    <string name="generate_ai_quiz">توليد اختبار ذكي متكيف بالذكاء الاصطناعي</string>
+    <string name="generate_ai_exercises">توليد تمارين تفاعلية جديدة بالذكاء الاصطناعي</string>
+    <string name="generate_ai_videos">البحث وتصنيف فيديوهات الدرس بالذكاء الاصطناعي</string>
+</resources>

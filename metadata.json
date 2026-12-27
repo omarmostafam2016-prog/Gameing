@@ -1,0 +1,8 @@
+{
+  "name": " منهجي الذكي",
+  "description": "منصة تعليمية تفاعلية للمنهج السعودي مع تمارين ذكية، ألعاب تعليمية، فيديوهات دروس، ونظام مكافآت محفز للأطفال",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

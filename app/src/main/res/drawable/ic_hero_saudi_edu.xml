@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="160">
+    <!-- Decorative background circles -->
+    <path
+        android:fillColor="#33FBBF24"
+        android:pathData="M260,80m-55,0a55,55 0,1 1,110 0a55,55 0,1 1,-110 0" />
+    <path
+        android:fillColor="#2234D399"
+        android:pathData="M70,40m-35,0a35,35 0,1 1,70 0a35,35 0,1 1,-70 0" />
+    <!-- Open Golden Book -->
+    <path
+        android:fillColor="#FFFBBF24"
+        android:pathData="M195,115 C215,105 240,105 258,115 L258,65 C240,55 215,55 195,65 Z" />
+    <path
+        android:fillColor="#FFF59E0B"
+        android:pathData="M262,115 C280,105 305,105 325,115 L325,65 C305,55 280,55 262,65 Z" />
+    <!-- Glowing Star above Book -->
+    <path
+        android:fillColor="#FFFDE047"
+        android:pathData="M260,22 L265,35 L279,35 L268,43 L272,56 L260,48 L248,56 L252,43 L241,35 L255,35 Z" />
+    <!-- Green Photosynthesis Leaf Badge -->
+    <path
+        android:fillColor="#FF10B981"
+        android:pathData="M140,95 C140,70 165,55 180,55 C180,70 165,95 140,95 Z" />
+    <path
+        android:fillColor="#FFA7F3D0"
+        android:pathData="M143,92 L175,60 L177,62 L145,94 Z" />
+</vector>

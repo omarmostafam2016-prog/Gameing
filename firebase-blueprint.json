@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Stores the student's Saudi curriculum grade level, gamified stars, XP, streak, and unlocked badges.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase User UID."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Display name of the student."
+        },
+        "gradeId": {
+          "type": "string",
+          "description": "Selected Saudi curriculum grade identifier (e.g., grade_4, grade_5, grade_7)."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Total reward stars earned by the student."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total experience points earned."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current learning streak in days."
+        },
+        "completedLessonsCount": {
+          "type": "integer",
+          "description": "Total count of completed lessons, exercises, and quizzes."
+        },
+        "unlockedBadges": {
+          "type": "array",
+          "description": "Bounded list of unlocked reward badge IDs (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "gradeId",
+        "stars",
+        "xp",
+        "streakDays",
+        "completedLessonsCount",
+        "unlockedBadges",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssessmentAttempt": {
+      "title": "AssessmentAttempt",
+      "description": "Append-only record of a student's smart adaptive quiz, interactive exercise set, or educational game session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase User UID."
+        },
+        "gradeId": {
+          "type": "string",
+          "description": "Saudi curriculum grade ID."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Subject identifier (e.g., math, science, islamic, arabic)."
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Lesson identifier within the subject."
+        },
+        "lessonTitle": {
+          "type": "string",
+          "description": "Arabic title of the lesson or topic."
+        },
+        "activityType": {
+          "type": "string",
+          "enum": ["smart_quiz", "exercise", "game"],
+          "description": "Type of learning activity completed."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Percentage score from 0 to 100."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total number of questions or steps in the activity."
+        },
+        "maxDifficultyReached": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"],
+          "description": "Highest adaptive difficulty level reached during the activity."
+        },
+        "earnedStars": {
+          "type": "integer",
+          "description": "Stars awarded for this attempt."
+        },
+        "improvementSummary": {
+          "type": "string",
+          "description": "Diagnostic summary of strengths and areas needing improvement."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "gradeId",
+        "subjectId",
+        "lessonId",
+        "lessonTitle",
+        "activityType",
+        "score",
+        "totalQuestions",
+        "maxDifficultyReached",
+        "earnedStars",
+        "improvementSummary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/StudentProfile"
+      },
+      "description": "Per-user student profile document."
+    },
+    "/users/{userId}/assessments/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/AssessmentAttempt"
+      },
+      "description": "Per-user subcollection of completed smart quizzes, interactive exercises, and learning games."
+    }
+  }
+}
